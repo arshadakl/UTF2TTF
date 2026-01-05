@@ -1,0 +1,24 @@
+{
+    "name": "utf2ttf-converter",
+    "version": "1.0.0",
+    "description": "Malayalam Unicode to TTF/ASCII Converter - A static web app for converting Malayalam text to legacy font format",
+    "keywords": [
+        "malayalam",
+        "unicode",
+        "ttf",
+        "converter",
+        "ascii",
+        "karthika",
+        "apple-shortcuts"
+    ],
+    "author": "arshadakl <hello@arshadakl.in> (https://arshadakl.in)",
+    "license": "MIT",
+    "homepage": "https://arshadakl.github.io/UTF2TTF",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/arshadakl/UTF2TTF.git"
+    },
+    "bugs": {
+        "url": "https://github.com/arshadakl/UTF2TTF/issues"
+    }
+}
