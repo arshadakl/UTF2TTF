@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>UTF2TTF API Response</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Mono', 'Menlo', 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        pre {
+            margin: 0;
+            padding: 16px;
+        }
+
+        .string {
+            color: #ce9178;
+        }
+
+        .number {
+            color: #b5cea8;
+        }
+
+        .boolean {
+            color: #569cd6;
+        }
+
+        .null {
+            color: #569cd6;
+        }
+
+        .key {
+            color: #9cdcfe;
+        }
+    </style>
+</head>
+
+<body>
+    <pre id="json-output"></pre>
+    <script>
+        (function () {
+            // ========== CONVERTER (Inlined) ==========
+            const mapTable = {
+                "font": "karthika",
+                "map": {
+                    "ം": "w", "ഃ": "x", "അ": "A", "ആ": "B", "ഇ": "C", "ഈ": "Cu", "ഉ": "D", "ഊ": "Du",
+                    "ഋ": "E", "ഌ": "p", "എ": "F", "ഏ": "G", "ഐ": "sF", "ഒ": "H", "ഓ": "Hm", "ഔ": "Hu",
+                    "ക": "I", "ഖ": "J", "ഗ": "K", "ഘ": "L", "ങ": "M", "ച": "N", "ഛ": "O", "ജ": "P",
+                    "ഝ": "Q", "ഞ": "R", "ട": "S", "ഠ": "T", "ഡ": "U", "ഢ": "V", "ണ": "W", "ത": "X",
+                    "ഥ": "Y", "ദ": "Z", "ധ": "[", "ന": "\\", "പ": "]", "ഫ": "^", "ബ": "_", "ഭ": "`",
+                    "മ": "a", "യ": "b", "ര": "c", "റ": "d", "ല": "e", "ള": "f", "ഴ": "g", "വ": "h",
+                    "ശ": "i", "ഷ": "j", "സ": "k", "ഹ": "l", "ാ": "m", "ി": "n", "ീ": "o", "ു": "p",
+                    "ൂ": "q", "ൃ": "r", "െ": "s", "േ": "t", "ൈ": "ss", "ൊ": "sm", "ോ": "tm", "ൌ": "su",
+                    "്‌": "v", "്": "v", "ൗ": "u", "്യേ": "ty", "്യെ": "sy", "ക്ക": "¡", "ക്ല": "¢",
+                    "ക്ഷ": "£", "ഗ്ഗ": "¤", "ഗ്ല": "¥", "ങ്ക": "¦", "ങ്ങ": "§", "ച്ച": "¨", "ഞ്ച": "©",
+                    "ഞ്ഞ": "ª", "ട്ട": "«", "ണ്‍": "¬", "ണ്ട": "ï", "ണ്ണ": "®", "ത്ത": "¯", "ത്ഥ": "°",
+                    "ദ്ദ": "±", "ദ്ധ": "²", "ന്‍": "³", "ൻ": "³", "ന്ത": "´", "ന്ദ": "µ", "ന്ന": "¶",
+                    "ന്മ": "·", "പ്പ": "¸", "പ്ല": "¹", "ബ്ബ": "º", "ബ്ല": "»", "മ്പ": "¼", "മ്മ": "½",
+                    "മ്ല": "Ÿ", "യ്യ": "¿", "ർ‌": "À", "ർ‍": "À", "ർ": "À", "ര്‍": "À", "റ്റ": "ä",
+                    "ല്‍": "Â", "ൽ": "Â", "ല്ല": "Ã", "ള്‍": "Ä", "ൾ": "Ä", "ള്ള": "Å", "വ്വ": "Æ",
+                    "ശ്ല": "Ç", "ശ്ശ": "È", "സ്ല": "É", "സ്സ": "Ê", "ഹ്ല": "Ë", "സ്റ്റ": "Ì", "ഡ്ഡ": "Í",
+                    "ക്ട": "Î", "ബ്ധ": "Ï", "ബ്ദ": "Ð", "ച്ഛ": "Ñ", "ഹ്മ": "Ò", "ഹ്ന": "Ó", "ന്ധ": "Ô",
+                    "ത്സ": "Õ", "ജ്ജ": "Ö", "ണ്മ": "×", "സ്ഥ": "Ø", "ന്ഥ": "Ù", "ജ്ഞ": "Ú", "ത്ഭ": "Û",
+                    "ഗ്മ": "Ü", "ശ്ച": "Ý", "ണ്ഡ": "Þ", "ത്മ": "ß", "ക്ത": "à", "ഗ്ന": "á", "ന്റ": "â",
+                    "ഷ്ട": "ã", "്യ": "y", "്വ": "z", "്ര": "{", "-": "þ"
+                }
+            };
+
+            function unicode2ascii(strText) {
+                if (!strText || strText.length === 0) return '';
+                let ascii_text = '', bRepham = 0;
+                for (let index = 0; index < strText.length;) {
+                    for (let lenChar = 3; lenChar > 0; lenChar--) {
+                        const chUnicode = strText.substring(index, index + lenChar);
+                        if (mapTable.map[chUnicode]) {
+                            const chAscii = mapTable.map[chUnicode];
+                            if (chUnicode === "ൈ") {
+                                if (bRepham === 1) { bRepham = 0; ascii_text = ascii_text.substring(0, ascii_text.length - 2) + chAscii + ascii_text[ascii_text.length - 2] + ascii_text[ascii_text.length - 1]; }
+                                else { ascii_text = ascii_text.substring(0, ascii_text.length - 1) + chAscii + ascii_text[ascii_text.length - 1]; }
+                            } else if (chUnicode === "ോ" || chUnicode === "ൊ" || chUnicode === "ൌ") {
+                                if (bRepham === 1) { bRepham = 0; ascii_text = ascii_text.substring(0, ascii_text.length - 2) + chAscii[0] + ascii_text[ascii_text.length - 2] + ascii_text[ascii_text.length - 1] + chAscii[1]; }
+                                else { ascii_text = ascii_text.substring(0, ascii_text.length - 1) + chAscii[0] + ascii_text[ascii_text.length - 1] + chAscii[1]; }
+                            } else if (chUnicode === "്യേ" || chUnicode === "്യെ") {
+                                bRepham = 0; ascii_text = ascii_text.substring(0, ascii_text.length - 1) + chAscii[0] + ascii_text[ascii_text.length - 1] + chAscii[1];
+                            } else if (chUnicode === "െ" || chUnicode === "േ" || chUnicode === "്ര") {
+                                if (bRepham === 1) { ascii_text = ascii_text.substring(0, ascii_text.length - 2) + chAscii[0] + ascii_text[ascii_text.length - 2] + ascii_text[ascii_text.length - 1]; bRepham = 0; }
+                                else { ascii_text = ascii_text.substring(0, ascii_text.length - 1) + chAscii[0] + ascii_text[ascii_text.length - 1]; }
+                                if (chUnicode === "്ര") bRepham = 1;
+                            } else { bRepham = 0; ascii_text = ascii_text + chAscii; }
+                            index = index + lenChar; break;
+                        } else {
+                            if (lenChar === 1) { ascii_text = ascii_text + chUnicode; index++; bRepham = 0; }
+                        }
+                    }
+                }
+                return ascii_text;
+            }
+
+            // ========== API LOGIC ==========
+            const output = document.getElementById('json-output');
+            const urlParams = new URLSearchParams(window.location.search);
+            const text = urlParams.get('text');
+
+            let result;
+
+            if (!text) {
+                result = {
+                    success: false,
+                    error: "Missing required parameter: text",
+                    usage: "Add ?text=YOUR_MALAYALAM_TEXT to the URL",
+                    example: window.location.origin + window.location.pathname + "?text=മലയാളം"
+                };
+            } else {
+                try {
+                    const convertedText = unicode2ascii(text);
+                    result = {
+                        success: true,
+                        input: text,
+                        output: convertedText,
+                        font: mapTable.font,
+                        inputLength: text.length,
+                        outputLength: convertedText.length,
+                        timestamp: new Date().toISOString()
+                    };
+                } catch (error) {
+                    result = {
+                        success: false,
+                        error: "Conversion failed",
+                        message: error.message
+                    };
+                }
+            }
+
+            // Syntax highlighting for JSON
+            function syntaxHighlight(json) {
+                json = JSON.stringify(json, null, 2);
+                return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+                    let cls = 'number';
+                    if (/^"/.test(match)) {
+                        cls = /:$/.test(match) ? 'key' : 'string';
+                    } else if (/true|false/.test(match)) {
+                        cls = 'boolean';
+                    } else if (/null/.test(match)) {
+                        cls = 'null';
+                    }
+                    return '<span class="' + cls + '">' + match + '</span>';
+                });
+            }
+
+            output.innerHTML = syntaxHighlight(result);
+        })();
+    </script>
+</body>
+
+</html>
