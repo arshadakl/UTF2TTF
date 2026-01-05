@@ -2,7 +2,7 @@
 
 A simple web tool that converts Malayalam Unicode text to ASCII/TTF format for legacy font compatibility (like Karthika font).
 
-🔗 **Live:** [https://arshadakl.in/UTF2TTF](https://arshadakl.in/UTF2TTF)
+🔗 **Live:** [https://arshadakl.github.io/UTF2TTF/](https://arshadakl.github.io/UTF2TTF/)
 
 ---
 
