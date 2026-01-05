@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <title>UTF2TTF — Malayalam Unicode to ASCII Converter</title>
+    <meta name="description"
+        content="Free online tool to convert Malayalam Unicode text to TTF/ASCII format instantly. Perfect for Karthika font and automation with Apple Shortcuts. No installation required.">
+    <meta name="keywords"
+        content="Malayalam, Unicode, TTF, ASCII, Converter, Karthika, Font, Apple Shortcuts, Text Converter, Malayalam Font, Legacy Font">
+    <meta name="author" content="Arshad AKL">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="revisit-after" content="7 days">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#000000">
+    <meta name="msapplication-TileColor" content="#000000">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://arshadakl.github.io/UTF2TTF/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://arshadakl.github.io/UTF2TTF/">
+    <meta property="og:title" content="UTF2TTF — Malayalam Unicode to ASCII Converter">
+    <meta property="og:description"
+        content="Free online tool to convert Malayalam Unicode text to TTF/ASCII format. Works with Apple Shortcuts for automation.">
+    <meta property="og:site_name" content="UTF2TTF">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://arshadakl.github.io/UTF2TTF/">
+    <meta name="twitter:title" content="UTF2TTF — Malayalam Unicode to ASCII Converter">
+    <meta name="twitter:description"
+        content="Free online tool to convert Malayalam Unicode text to TTF/ASCII format. Works with Apple Shortcuts.">
+    <meta name="twitter:creator" content="@ArshadAkl">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔤</text></svg>">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif'],
+                        mono: ['SF Mono', 'Menlo', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        'accent-blue': '#007AFF',
+                        'accent-green': '#34C759',
+                        'accent-red': '#FF3B30',
+                        'accent-orange': '#FF9500',
+                    },
+                },
+            },
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "UTF2TTF",
+        "description": "Malayalam Unicode to ASCII/TTF Converter",
+        "url": "https://arshadakl.github.io/UTF2TTF/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "author": {
+            "@type": "Person",
+            "name": "Arshad AKL",
+            "url": "https://arshadakl.in"
+        }
+    }
+    </script>
+</head>
+
+<body class="dark">
+    <div class="bg-gradient-animation"></div>
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="app-header text-center px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="app-title">
+                    <span class="inline-flex items-center gap-3">
+                        <svg class="w-10 h-10 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z">
+                            </path>
+                        </svg>
+                        UTF2TTF
+                    </span>
+                </h1>
+                <p class="app-subtitle">Malayalam Unicode to ASCII Converter</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 px-4 py-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="glass-card p-6 lg:p-8">
+                    <!-- Converter Panels -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                        <!-- Input Panel -->
+                        <div class="textarea-container">
+                            <label class="textarea-label" for="unicode-input">
+                                <svg class="textarea-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z">
+                                    </path>
+                                </svg>
+                                Unicode Input (Malayalam)
+                            </label>
+                            <textarea id="unicode-input" class="converter-textarea"
+                                placeholder="മലയാളം ടൈപ്പ് ചെയ്യുക..." spellcheck="false" autocomplete="off"
+                                autofocus></textarea>
+                            <span id="input-char-count" class="char-count">0 characters</span>
+                        </div>
+
+                        <!-- Output Panel -->
+                        <div class="textarea-container">
+                            <div class="flex items-center justify-between mb-3">
+                                <label class="textarea-label mb-0" for="ascii-output">
+                                    <svg class="textarea-label-icon" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+                                        </path>
+                                    </svg>
+                                    ASCII Output (TTF)
+                                </label>
+                                <div id="converting-indicator" class="converting-indicator">
+                                    <div class="converting-spinner"></div>
+                                    <span>Converting...</span>
+                                </div>
+                            </div>
+                            <textarea id="ascii-output" class="converter-textarea output-textarea"
+                                placeholder="Converted text will appear here..." readonly></textarea>
+                            <span id="output-char-count" class="char-count">0 characters</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons mt-8">
+                        <button id="paste-btn" class="btn btn-secondary" type="button">
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2">
+                                </path>
+                            </svg>
+                            Paste
+                        </button>
+                        <button id="copy-btn" class="btn btn-primary" type="button">
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3">
+                                </path>
+                            </svg>
+                            Copy Output
+                        </button>
+                        <button id="clear-btn" class="btn btn-secondary" type="button">
+                            <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                                </path>
+                            </svg>
+                            Clear
+                        </button>
+                    </div>
+
+                    <!-- API Info Section -->
+                    <div class="api-info">
+                        <h3 class="api-info-title">
+                            <span class="inline-flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                                API Endpoint (JSON Response)
+                            </span>
+                        </h3>
+                        <div class="api-endpoint">
+                            <span class="api-method">GET</span>
+                            <code>/convert.html?text=<span class="text-accent-blue">YOUR_MALAYALAM_TEXT</span></code>
+                        </div>
+                        <p class="text-sm text-gray-400 mt-3">
+                            Returns <strong class="text-white">pure JSON</strong> — works with Apple Shortcuts.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <button id="try-api-btn" class="btn btn-ghost text-sm" type="button">
+                                <svg class="btn-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
+                                    </path>
+                                </svg>
+                                Try API
+                            </button>
+                            <button id="copy-json-btn" class="btn btn-ghost text-sm" type="button">
+                                <svg class="btn-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z">
+                                    </path>
+                                </svg>
+                                Copy as JSON
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyboard Shortcuts -->
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-500">
+                        <span class="inline-flex items-center gap-2">
+                            <kbd class="px-2 py-1 text-xs bg-gray-800 rounded border border-gray-700">Ctrl</kbd>
+                            <span>+</span>
+                            <kbd class="px-2 py-1 text-xs bg-gray-800 rounded border border-gray-700">Shift</kbd>
+                            <span>+</span>
+                            <kbd class="px-2 py-1 text-xs bg-gray-800 rounded border border-gray-700">C</kbd>
+                            <span class="ml-2">to copy output</span>
+                        </span>
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="max-w-4xl mx-auto px-4">
+                <p>
+                    Built by
+                    <a href="https://arshadakl.in" target="_blank" rel="noopener noreferrer"
+                        class="text-accent-blue hover:underline font-medium">
+                        arshadakl.in
+                    </a>
+                </p>
+                <p class="mt-1 text-xs opacity-60">Karthika font mapping • Works with Apple Shortcuts</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
